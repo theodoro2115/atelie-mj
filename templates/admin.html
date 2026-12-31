@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Ateliê MJ</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="/static/img/logo_atelie_mj.png" alt="" width="40" height="40">
+      <span>Ateliê MJ</span>
+    </div>
+    <nav>
+      <a href="#" data-view="dashboard" class="on">Dashboard</a>
+      <a href="#" data-view="requests">Solicitações</a>
+      <a href="#" data-view="clients">Clientes</a>
+      <a href="#" data-view="products">Produtos</a>
+      <a href="/" target="_blank">Ver site</a>
+      <a href="#" id="admin-logout">Sair</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-top">
+      <h1 id="view-title">Dashboard</h1>
+      <span id="admin-user"></span>
+    </header>
+
+    <section id="view-dashboard" class="view">
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section id="view-requests" class="view" hidden>
+      <div class="toolbar">
+        <select id="filter-status">
+          <option value="">Todos os status</option>
+          <option value="nova">Nova</option>
+          <option value="em_analise">Em análise</option>
+          <option value="orcamento_enviado">Orçamento enviado</option>
+          <option value="aguardando_aprovacao">Aguardando aprovação</option>
+          <option value="aprovada">Aprovada</option>
+          <option value="em_producao">Em produção</option>
+          <option value="concluida">Concluída</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table id="req-table"><thead>
+        <tr><th>Protocolo</th><th>Cliente</th><th>Produto</th><th>Status</th><th>Data</th><th></th></tr>
+      </thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-clients" class="view" hidden>
+      <div class="table-wrap"><table id="cli-table"><thead>
+        <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cadastro</th></tr>
+      </thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-products" class="view" hidden>
+      <button class="btn small" id="btn-new-product">Novo produto</button>
+      <div class="table-wrap" style="margin-top:1rem"><table id="prod-table"><thead>
+        <tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Ativo</th><th>Destaque</th><th></th></tr>
+      </thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <!-- Modal solicitação -->
+  <div class="modal-bg" id="req-modal" hidden>
+    <div class="modal" style="max-width:560px">
+      <button class="close" id="req-modal-close">&times;</button>
+      <h2>Solicitação</h2>
+      <div id="req-detail"></div>
+      <form id="req-update-form" style="margin-top:1.2rem">
+        <label class="field"><span>Status</span>
+          <select name="status">
+            <option value="nova">Nova solicitação</option>
+            <option value="em_analise">Em análise</option>
+            <option value="orcamento_enviado">Orçamento enviado</option>
+            <option value="aguardando_aprovacao">Aguardando aprovação</option>
+            <option value="aprovada">Aprovada</option>
+            <option value="em_producao">Em produção</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </label>
+        <label class="field"><span>Resposta / orçamento (texto)</span><textarea name="admin_reply"></textarea></label>
+        <label class="field"><span>Valor do orçamento (centavos, ex: 15000 = R$ 150,00)</span><input name="budget_cents" type="number"></label>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal produto -->
+  <div class="modal-bg" id="prod-modal" hidden>
+    <div class="modal">
+      <button class="close" id="prod-modal-close">&times;</button>
+      <h2 id="prod-modal-title">Novo produto</h2>
+      <form id="prod-form">
+        <input type="hidden" name="id">
+        <label class="field"><span>Nome</span><input name="name" required></label>
+        <label class="field"><span>Categoria</span><select name="category_id" id="prod-cat" required></select></label>
+        <label class="field"><span>Descrição curta</span><input name="short"></label>
+        <label class="field"><span>Detalhes</span><textarea name="details"></textarea></label>
+        <label class="field"><span>Preço (centavos)</span><input name="price_cents" type="number"></label>
+        <label class="field"><span>Imagem</span><input name="image" type="file" accept="image/*"></label>
+        <label class="field" style="display:flex;align-items:center;gap:.5rem">
+          <input type="checkbox" name="featured" value="1"> Destaque na home
+        </label>
+        <label class="field" style="display:flex;align-items:center;gap:.5rem">
+          <input type="checkbox" name="active" value="1" checked> Ativo
+        </label>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

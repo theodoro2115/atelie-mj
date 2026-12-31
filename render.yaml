@@ -1,0 +1,25 @@
+# Blueprint do Render: New > Blueprint > selecione o repositório.
+# O PostgreSQL free do Render expira em 30 dias. Em produção real, use plano pago
+# ou outro Postgres e aponte DATABASE_URL.
+
+databases:
+  - name: atelie-mj-db
+    plan: free
+
+services:
+  - type: web
+    name: atelie-mj
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: atelie-mj-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.12.0"
